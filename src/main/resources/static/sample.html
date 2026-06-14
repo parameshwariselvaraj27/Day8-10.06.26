@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body{
+            background-color:#3e2723;
+            background:url("https://www.shutterstock.com/image-vector/kids-hero-vector-logo-template-260nw-2719164295.jpg");
+            background-size: cover;
+            position: relative;
+        }
+        h1{
+            text-align: center;
+            color:black;
+            margin:30px;
+            font-family: "Arial Black";
+            font-size:150%;
+        }
+        form {
+            text-align: center;
+            color: #3e2723;
+            font-family: "Fira Code Retina";
+            font-size: large;
+        }
+
+
+        ul{
+            color:darkred;
+        }
+
+    </style>
+</head>
+<body>
+<h1>❤️‍🔥HEROES & POWERS🦹</h1>
+<form id="heroform">
+    Name:<input id="name">
+    Power:<input id="power">
+    <button type="submit">ADD</button>
+</form>
+<ul id="herolist"></ul>
+<script>
+    const form = document.getElementById("heroform");
+    const list = document.getElementById("herolist");
+    //Load heroes on page open
+    fetch(" /heroes")//get request to the api
+        .then(res=> res.json())
+        .then(data=> data.forEach(h=>addHero(h)));
+    form.addEventListener("submit",e=>
+    {
+        e.preventDefault();
+        const hero = {                            //js object
+            name: document.getElementById("name").value,
+            power: document.getElementById("power").value
+        };
+        fetch("/heroes", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(hero)
+        })
+            .then(res => res.json()) //raw-readable format
+            .then(h => addHero(h));  //add hero details
+        form.reset();
+    });
+    //function to add herolist
+    function addHero(hero){
+        const li = document.createElement("li");//create lidt item
+        li.textContent=hero.name+"-"+ hero.power;
+        list.appendChild(li); //add item to herolist
+    }
+</script>
+</body>
+</html>
